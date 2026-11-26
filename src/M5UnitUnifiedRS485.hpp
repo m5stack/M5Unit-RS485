@@ -8,7 +8,7 @@
   @brief Main header of M5Unit-RS485 using M5UnitUnified
 
   @mainpage M5Unit-RS485
-  Library for UnitRS485 / HatRS485 / AtomicRS485Base / Tab5BuiltinRS485 using M5UnitUnified.
+  Library for UnitRS485 / HatRS485 / AtomicRS485Base / Tab5BuiltinRS485 / ToughC5BuiltinRS485 using M5UnitUnified.
 */
 #ifndef M5_UNIT_UNIFIED_RS485_HPP
 #define M5_UNIT_UNIFIED_RS485_HPP
@@ -41,6 +41,11 @@ using HatRS485 = m5::unit::UnitSP485;
   @brief AtomicRS485Base alias of UnitSP485 (A131; SP3485EN, same auto-direction circuit)
  */
 using AtomicRS485Base = m5::unit::UnitSP485;
+/*!
+  @brief ToughC5BuiltinRS485 alias of UnitSP485 (ToughC5 K162 built-in; SP485EEN auto-direction)
+  @details Wire it with m5::unit::rs485::wiring::addToughC5BuiltinRS485UART (RX=G23, TX=G24).
+ */
+using ToughC5BuiltinRS485 = m5::unit::UnitSP485;
 /*!
   @class Tab5BuiltinRS485
   @brief M5Stack Tab5 built-in RS-485 (SIT3088 with DIR pin fixed to GPIO34)
