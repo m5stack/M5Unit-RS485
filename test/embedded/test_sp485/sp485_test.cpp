@@ -15,15 +15,18 @@
 #include <unit/unit_SP485.hpp>
 #include <unit/unit_SP485_stream.hpp>               // UnitSP485Stream Arduino Stream adapter
 #include <wiring/m5_unit_unified_wiring.hpp>        // core wiring: addUART / addHatUART / defaultUartSerial
-#include <wiring/m5_unit_unified_rs485_wiring.hpp>  // RS485-local wiring: addAtomicBaseUART
+#include <wiring/m5_unit_unified_rs485_wiring.hpp>  // RS485-local wiring helpers
 
-#if !defined(USING_UNIT_RS485) && !defined(USING_HAT_RS485) && !defined(USING_ATOMIC_RS485_BASE)
+#if !defined(USING_UNIT_RS485) && !defined(USING_HAT_RS485) && !defined(USING_ATOMIC_RS485_BASE) && \
+    !defined(USING_TOUGHC5_BUILTIN_RS485)
 // For UnitRS485
 // #define USING_UNIT_RS485
 // For HatRS485
 // #define USING_HAT_RS485
 // For Atomic RS485 Base
 // #define USING_ATOMIC_RS485_BASE
+// For ToughC5 built-in RS-485
+// #define USING_TOUGHC5_BUILTIN_RS485
 #endif
 
 using namespace m5::unit::googletest;
@@ -50,6 +53,8 @@ protected:
         ok = m5::unit::wiring::addHatUART(Units, *unit, 19200);
 #elif defined(USING_ATOMIC_RS485_BASE)
         ok = m5::unit::rs485::wiring::addAtomicBaseUART(Units, *unit, 19200);
+#elif defined(USING_TOUGHC5_BUILTIN_RS485)
+        ok = m5::unit::rs485::wiring::addToughC5BuiltinRS485UART(Units, *unit, 19200);
 #else  // USING_UNIT_RS485
         ok = m5::unit::wiring::addUART(Units, *unit, 19200);
 #endif
@@ -240,6 +245,8 @@ unsigned long measure_begin(const bool flush_rx)
     wired = m5::unit::wiring::addHatUART(units, unit, 19200);
 #elif defined(USING_ATOMIC_RS485_BASE)
     wired = m5::unit::rs485::wiring::addAtomicBaseUART(units, unit, 19200);
+#elif defined(USING_TOUGHC5_BUILTIN_RS485)
+    wired = m5::unit::rs485::wiring::addToughC5BuiltinRS485UART(units, unit, 19200);
 #else  // USING_UNIT_RS485
     wired = m5::unit::wiring::addUART(units, unit, 19200);
 #endif
