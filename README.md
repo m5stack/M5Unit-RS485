@@ -24,12 +24,20 @@ Atomic RS485 Base is a TTL-RS485 converter based on the Atomic design, used for 
 ### Built-in SIT3088
 M5Stack Tab5 (ESP32-P4) has a built-in RS-485 transceiver (SIT3088) on the bottom edge, with RX=GPIO21 / TX=GPIO20 and manual direction control via DIR=GPIO34. Unlike SP485EEN-based products (U034 / U067 / A131), the DIR pin must be driven by software; `UnitSIT3088` handles this automatically via an internal decorator on the underlying Serial. `Tab5BuiltinRS485` is a thin subclass that bakes the Tab5-specific DIR pin (GPIO34) into config for out-of-the-box use.
 
+### Built-in SP485EEN
+M5Stack ToughC5 (ESP32-C5) has a built-in RS-485 transceiver (SP485EEN) on its internal interface expansion board, with RX=GPIO23 / TX=GPIO24 and automatic direction control, the same as the SP485EEN-based products. The bus comes out on the `PORT.RS485` connector (GND / DC 6 ~ 24V input / A / B) and the M12 connectors on the sides of the body. `ToughC5BuiltinRS485` is an alias of `UnitSP485`; wire it with `m5::unit::rs485::wiring::addToughC5BuiltinRS485UART`.
+
+> **Note (ToughC5 + Unit RS485 on PortC):** ToughC5's PortC (RX=GPIO12 / TX=GPIO11) is the ESP32-C5
+> UART0 default pin pair. The ROM bootloader prints its banner on GPIO11 at every reset, so a Unit
+> RS485 on PortC sends it onto the bus. The built-in RS-485 (GPIO23 / GPIO24) is not affected.
+
 
 ## Caution
 Reflections are more likely when the RS485 cable is long and/or the baud rate is relatively high.  
 Add **120Ω termination at both ends** of the RS485 bus to suppress reflections.  
 **External products (SKU:U034 / SKU:U067 / SKU:A131) do not include built-in termination resistors**, so add external termination when needed.  
-**M5Stack Tab5 built-in RS-485 provides a switchable 120Ω terminator via a physical switch on the back of the device**; enable it when Tab5 sits at either end of the bus.
+**M5Stack Tab5 built-in RS-485 provides a switchable 120Ω terminator via a physical switch on the back of the device**; enable it when Tab5 sits at either end of the bus.  
+**M5Stack ToughC5 documents no built-in terminator** for its RS-485; add external termination when needed.
 
 **Not every pair of units talks at every baud rate.** The three external products drive the
 line through the same auto-direction circuit, but they are not identical, and some
@@ -78,7 +86,7 @@ You must choose a define symbol for the unit you will use.
 // Choose one define symbol to match the unit you are using
 // *************************************************************
 #if !defined(USING_UNIT_RS485) && !defined(USING_HAT_RS485) && !defined(USING_ATOMIC_RS485_BASE) && \
-    !defined(USING_TAB5_BUILTIN_RS485)
+    !defined(USING_TAB5_BUILTIN_RS485) && !defined(USING_TOUGHC5_BUILTIN_RS485)
 // For UnitRS485 (U034)
 // #define USING_UNIT_RS485
 // For HatRS485 (U067)
@@ -87,6 +95,8 @@ You must choose a define symbol for the unit you will use.
 // #define USING_ATOMIC_RS485_BASE
 // For Tab5 built-in RS-485 (SIT3088)
 // #define USING_TAB5_BUILTIN_RS485
+// For ToughC5 built-in RS-485 (SP485EEN)
+// #define USING_TOUGHC5_BUILTIN_RS485
 #endif
 ```
 
@@ -114,6 +124,10 @@ physically has that connector:
 | HatRS485 (U067, Hat header) | esp32 / esp32s3 / esp32c6 |
 | Atomic RS485 Base (A131) | esp32 / esp32s3 |
 | Tab5 built-in RS-485 (SIT3088) | esp32p4 |
+| ToughC5 built-in RS-485 (SP485EEN) | esp32c5 |
+
+ESP32-C5 (ToughC5) needs ESP-IDF **5.5 or later**: earlier versions support only pre-production C5
+silicon.
 
 menuconfig writes to the generated `sdkconfig`, so a choice made there takes effect on the next
 build. Edits to `examples/UnitUnified/common/sdkconfig.defaults` do not: that file is only read
@@ -136,6 +150,7 @@ build.
 - [HAT RS485 & Datasheet](https://docs.m5stack.com/en/hat/hat-rs485)
 - [Atomic RS485 Base & Datasheet](https://docs.m5stack.com/en/atom/Atomic%20RS485%20Base)
 - [M5Stack Tab5 & Datasheet](https://docs.m5stack.com/en/core/Tab5)
+- [M5Stack ToughC5 & Datasheet](https://docs.m5stack.com/en/core/ToughC5)
 
 ## Required Libraries
 - [M5UnitUnified](https://github.com/m5stack/M5UnitUnified)
