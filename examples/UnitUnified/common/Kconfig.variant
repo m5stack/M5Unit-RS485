@@ -24,6 +24,10 @@ choice EXAMPLE_RS485_VARIANT
         bool "Tab5 built-in RS-485 (SIT3088)"
         # Built into M5Tab5 only
         depends on IDF_TARGET_ESP32P4
+    config EXAMPLE_USING_TOUGHC5_BUILTIN_RS485
+        bool "ToughC5 built-in RS-485 (SP485EEN)"
+        # Built into M5ToughC5 only
+        depends on IDF_TARGET_ESP32C5
 endchoice
 
 endmenu

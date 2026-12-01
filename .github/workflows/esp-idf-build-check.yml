@@ -37,8 +37,8 @@ concurrency:
   cancel-in-progress: true
 
 # Cross design: variant coverage on esp32s3, chip coverage on every declared SoC with the default
-# GROVE variant (UnitRS485). The Tab5 built-in SIT3088 variant is esp32p4-only (fixed pins on the
-# board), so it gets its own job. esp32s2 is deliberately absent: M5Unified / M5GFX do not build
+# GROVE variant (UnitRS485). The built-in variants are tied to one board each (Tab5 SIT3088 =
+# esp32p4, ToughC5 SP485EEN = esp32c5, fixed pins on the board), so each gets its own job. esp32s2 is deliberately absent: M5Unified / M5GFX do not build
 # for S2 (neither of their CIs covers it), so it is not in idf_component.yml targets either.
 jobs:
   # Variant coverage: every variant that physically exists on an esp32s3 board, on the latest IDF.
@@ -84,11 +84,13 @@ jobs:
           path: ${{ matrix.example_config.example_path }}
 
   # Chip coverage: the default GROVE variant on every SoC declared in idf_component.yml.
-  # esp32 = classic Xtensa (M5Unified legacy touch-deprecation path). esp32c3 / esp32c6 / esp32h2 =
-  # RISC-V single-core, the only targets that compile the app_main CONFIG_FREERTOS_UNICORE branch.
-  # esp32p4 (M5Stack Tab5) = RISC-V dual-core; the sdkconfig.defaults.esp32p4 overlay (chip-revision
-  # minimum keys) is applied automatically. esp32s3 stays here so the older IDF boundaries still
-  # cover its PSRAM / USB-CDC / M5GFX paths; only its latest-IDF row is dropped as a duplicate.
+  # esp32 = classic Xtensa (M5Unified legacy touch-deprecation path). esp32c3 / esp32c5 / esp32c6 /
+  # esp32h2 = RISC-V single-core, the only targets that compile the app_main CONFIG_FREERTOS_UNICORE
+  # branch; for esp32c5 (M5Stack ToughC5) the sdkconfig.defaults.esp32c5 overlay (console on
+  # USB-Serial-JTAG) is applied automatically. esp32p4 (M5Stack Tab5) = RISC-V dual-core; the
+  # sdkconfig.defaults.esp32p4 overlay (chip-revision minimum keys) is applied automatically. esp32s3
+  # stays here so the older IDF boundaries still cover its PSRAM / USB-CDC / M5GFX paths; only its
+  # latest-IDF row is dropped as a duplicate.
   build-chips:
     name: ${{ matrix.idf }} ${{ matrix.target }} Transceiver-UnitRS485
     runs-on: ubuntu-latest
@@ -155,4 +157,31 @@ jobs:
         with:
           esp_idf_version: ${{ matrix.idf }}
           target: esp32p4
+          path: examples/UnitUnified/Transceiver
+
+  # ToughC5 built-in RS-485 (auto-direction SP485EEN on fixed pins G23 / G24): esp32c5 only.
+  # esp32c5 is GA from IDF v5.5 (preview before that), so the older boundaries are not built.
+  build-toughc5:
+    name: ${{ matrix.idf }} esp32c5 Transceiver-ToughC5BuiltinRS485
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        idf: [v5.5.4, v6.1]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Kconfig variant
+        run: |
+          echo "" >> examples/UnitUnified/common/sdkconfig.defaults
+          echo "CONFIG_EXAMPLE_USING_TOUGHC5_BUILTIN_RS485=y" >> examples/UnitUnified/common/sdkconfig.defaults
+
+      - name: ESP-IDF build
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: ${{ matrix.idf }}
+          target: esp32c5
           path: examples/UnitUnified/Transceiver

@@ -81,6 +81,7 @@ jobs:
 #          - CoreInk  # ESP32: represented by Core
 #          - Cardputer  # ESP32-S3: represented by CoreS3 (same board id as StickS3)
           - Tab5
+          - ToughC5  # ESP32-C5
 #          - NessoN1  # ESP32-C6: represented by NanoC6 (the Hat/LP-I2C path is an include entry below)
 
         framework:
@@ -132,16 +133,21 @@ jobs:
             board: AtomS3R
             framework: Arduino
             espressif32: latest
-          # BuiltinRS485 (Tab5 built-in SIT3088)
+          # BuiltinRS485 (Tab5 built-in SIT3088 / ToughC5 built-in SP485EEN)
           - example: Transceiver
             unit: 'BuiltinRS485'
             board: Tab5
             framework: Arduino
             espressif32: latest
+          - example: Transceiver
+            unit: 'BuiltinRS485'
+            board: ToughC5
+            framework: Arduino
+            espressif32: latest
           # StreamAdapter: secondary example (Arduino only, demonstrates UnitSP485Stream).
           # The Stream usage is variant-independent, but the example's own #if branches are
           # mutually exclusive, so one job per variant is what compiles them at all. One board
-          # each: the variant decides the form factor (Hat = StickC, Atomic = Atom, built-in = Tab5).
+          # each: the variant decides the form factor (Hat = StickC, Atomic = Atom, built-in = Tab5 / ToughC5).
           - example: StreamAdapter
             unit: 'UnitRS485'
             board: Core
@@ -160,6 +166,11 @@ jobs:
           - example: StreamAdapter
             unit: 'BuiltinRS485'
             board: Tab5
+            framework: Arduino
+            espressif32: latest
+          - example: StreamAdapter
+            unit: 'BuiltinRS485'
+            board: ToughC5
             framework: Arduino
             espressif32: latest
 
