@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">M5Unit-RS485<span id="projectnumber">&#160;0.2.0 git rev:0956c20</span>
+   <div id="projectname">M5Unit-RS485<span id="projectnumber">&#160;0.2.1 git rev:086cff9</span>
    </div>
   </td>
  </tr>
@@ -121,6 +121,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structm5_1_1unit_1_1rs485_1_1wiring_1_1_tab5_builtin_r_s485_pins.html">m5::unit::rs485::wiring::Tab5BuiltinRS485Pins</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pin assignments (rx, tx, dir) for M5Stack Tab5 built-in SIT3088 RS-485.  <a href="structm5_1_1unit_1_1rs485_1_1wiring_1_1_tab5_builtin_r_s485_pins.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structm5_1_1unit_1_1rs485_1_1wiring_1_1_tough_c5_builtin_r_s485_pins.html">m5::unit::rs485::wiring::ToughC5BuiltinRS485Pins</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">UART pin assignments (rx, tx) for M5Stack ToughC5 built-in SP485EEN RS-485.  <a href="structm5_1_1unit_1_1rs485_1_1wiring_1_1_tough_c5_builtin_r_s485_pins.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -149,12 +152,20 @@ Functions</h2></td></tr>
 <tr class="memitem:a7d248b72e9e9a95c4297c986ddaf1afc" id="r_a7d248b72e9e9a95c4297c986ddaf1afc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d248b72e9e9a95c4297c986ddaf1afc">m5::unit::rs485::wiring::addTab5BuiltinRS485UART</a> (UnitUnified &amp;units, <a class="el" href="classm5_1_1unit_1_1_unit_s_i_t3088.html">UnitSIT3088</a> &amp;unit, const uint32_t baud, const uint32_t config, const size_t rx_buffer_size=0)</td></tr>
 <tr class="memdesc:a7d248b72e9e9a95c4297c986ddaf1afc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a <a class="el" href="classm5_1_1unit_1_1_unit_s_i_t3088.html" title="RS-485 unit using the SIT3088 transceiver (manual direction control via a DIR pin)">UnitSIT3088</a> (aliased as <a class="el" href="classm5_1_1unit_1_1_tab5_builtin_r_s485.html" title="M5Stack Tab5 built-in RS-485 (SIT3088 with DIR pin fixed to GPIO34)">Tab5BuiltinRS485</a>) with a raw Arduino serial config.  <br /></td></tr>
 <tr class="separator:a7d248b72e9e9a95c4297c986ddaf1afc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">ToughC5 built-in RS-485 (SP485EEN)</div></td></tr>
+<tr class="memitem:a4753cd36b3c6819566e47597ebd51a65" id="r_a4753cd36b3c6819566e47597ebd51a65"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structm5_1_1unit_1_1rs485_1_1wiring_1_1_tough_c5_builtin_r_s485_pins.html">ToughC5BuiltinRS485Pins</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4753cd36b3c6819566e47597ebd51a65">m5::unit::rs485::wiring::toughC5BuiltinRS485Pins</a> ()</td></tr>
+<tr class="memdesc:a4753cd36b3c6819566e47597ebd51a65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixed pin assignments for ToughC5 built-in RS-485.  <br /></td></tr>
+<tr class="separator:a4753cd36b3c6819566e47597ebd51a65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a536124c60255e08af1c5dbdd5015a252" id="r_a536124c60255e08af1c5dbdd5015a252"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a536124c60255e08af1c5dbdd5015a252">m5::unit::rs485::wiring::addToughC5BuiltinRS485UART</a> (UnitUnified &amp;units, Component &amp;unit, const uint32_t baud=115200, const m5::unit::wiring::UartConfig config=m5::unit::wiring::UartConfig::Default, const size_t rx_buffer_size=0)</td></tr>
+<tr class="memdesc:a536124c60255e08af1c5dbdd5015a252"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a <a class="el" href="classm5_1_1unit_1_1_unit_s_p485.html" title="RS-485 unit whose transceiver direction is controlled on the board, not by software.">UnitSP485</a> (aliased as ToughC5BuiltinRS485) on ToughC5's built-in RS-485.  <br /></td></tr>
+<tr class="separator:a536124c60255e08af1c5dbdd5015a252"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Opt-in, header-only board-aware connection helpers specific to M5Unit-RS485. </p>
 <p>Mirrors the M5UnitUnified core wiring helper (<code>m5::unit::wiring</code>) but holds variants that are product-specific to this library and therefore do NOT belong in the generic, survey-derived core tables:</p><ul>
 <li>AtomicRS485Base (A131): plugs into the Atom-family bottom base, whose UART GPIOs differ per Atom board and are not exposed by the generic PortA/PortC helpers.</li>
-<li>Tab5 built-in RS-485 (SIT3088 with manual DIR pin): fixed to M5Stack Tab5 (ESP32-P4, RX=G21, TX=G20, DIR=G34). <dl class="section note"><dt>Note</dt><dd>Include this LAST (it self-includes the core wiring helper, which detects M5Unified via <code>__M5UNIFIED_HPP__</code>). Example/test must <code>#include &lt;M5Unified.h&gt;</code> before this header. </dd></dl>
+<li>Tab5 built-in RS-485 (SIT3088 with manual DIR pin): fixed to M5Stack Tab5 (ESP32-P4, RX=G21, TX=G20, DIR=G34).</li>
+<li>ToughC5 built-in RS-485 (SP485EEN, auto-direction): fixed to M5Stack ToughC5 (ESP32-C5, RX=G23, TX=G24). <dl class="section note"><dt>Note</dt><dd>Include this LAST (it self-includes the core wiring helper, which detects M5Unified via <code>__M5UNIFIED_HPP__</code>). Example/test must <code>#include &lt;M5Unified.h&gt;</code> before this header. </dd></dl>
 </li>
 </ul>
 </div><h2 class="groupheader">Function Documentation</h2>
@@ -390,6 +401,66 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a536124c60255e08af1c5dbdd5015a252" name="a536124c60255e08af1c5dbdd5015a252"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a536124c60255e08af1c5dbdd5015a252">&#9670;&#160;</a></span>addToughC5BuiltinRS485UART()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool m5::unit::rs485::wiring::addToughC5BuiltinRS485UART </td>
+          <td>(</td>
+          <td class="paramtype">UnitUnified &amp;</td>          <td class="paramname"><span class="paramname"><em>units</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Component &amp;</td>          <td class="paramname"><span class="paramname"><em>unit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint32_t</td>          <td class="paramname"><span class="paramname"><em>baud</em></span><span class="paramdefsep"> = </span><span class="paramdefval">115200</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const m5::unit::wiring::UartConfig</td>          <td class="paramname"><span class="paramname"><em>config</em></span><span class="paramdefsep"> = </span><span class="paramdefval">m5::unit::wiring::UartConfig::Default</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>rx_buffer_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add a UnitSP485 (aliased as ToughC5BuiltinRS485) on ToughC5's built-in RS-485. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">units</td><td>UnitUnified manager </td></tr>
+    <tr><td class="paramname">unit</td><td>UnitSP485 / ToughC5BuiltinRS485 instance </td></tr>
+    <tr><td class="paramname">baud</td><td>Baud rate (default 115200) </td></tr>
+    <tr><td class="paramname">config</td><td>UartConfig (default <code>UartConfig::Default</code> = 8N1) </td></tr>
+    <tr><td class="paramname">rx_buffer_size</td><td>RX buffer size in bytes; 0 (default) keeps the HardwareSerial default </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if successful; false on unsupported board / RX buffer rejected </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The transceiver switches direction by itself, so no DIR pin is involved. </dd>
+<dd>
+The HardwareSerial is selected via m5::unit::wiring::defaultUartSerial() (mirrors addUART). </dd></dl>
+
+</div>
+</div>
 <a id="a101b793b928ca906f552174388f81901" name="a101b793b928ca906f552174388f81901"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a101b793b928ca906f552174388f81901">&#9670;&#160;</a></span>atomicBaseUartPins()</h2>
 
@@ -443,6 +514,34 @@ Functions</h2></td></tr>
 
 <p>Fixed pin assignments for Tab5 built-in RS-485. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pins for Tab5; {-1, -1, -1} on any other board. </dd></dl>
+
+</div>
+</div>
+<a id="a4753cd36b3c6819566e47597ebd51a65" name="a4753cd36b3c6819566e47597ebd51a65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4753cd36b3c6819566e47597ebd51a65">&#9670;&#160;</a></span>toughC5BuiltinRS485Pins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ToughC5BuiltinRS485Pins m5::unit::rs485::wiring::toughC5BuiltinRS485Pins </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fixed pin assignments for ToughC5 built-in RS-485. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pins for ToughC5; {-1, -1} on any other board. </dd></dl>
 
 </div>
 </div>

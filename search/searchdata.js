@@ -6,7 +6,7 @@ var indexSectionsWithContent =
   3: "mru",
   4: "abcfimoprstuw~",
   5: "dfrt",
-  6: "ahu",
+  6: "ahtu",
   7: "dlmr"
 };
 

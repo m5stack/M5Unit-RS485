@@ -18,5 +18,6 @@ var hierarchy =
     [ "Stream", null, [
       [ "m5::unit::UnitSP485Stream", "classm5_1_1unit_1_1_unit_s_p485_stream.html", null ]
     ] ],
-    [ "m5::unit::rs485::wiring::Tab5BuiltinRS485Pins", "structm5_1_1unit_1_1rs485_1_1wiring_1_1_tab5_builtin_r_s485_pins.html", null ]
+    [ "m5::unit::rs485::wiring::Tab5BuiltinRS485Pins", "structm5_1_1unit_1_1rs485_1_1wiring_1_1_tab5_builtin_r_s485_pins.html", null ],
+    [ "m5::unit::rs485::wiring::ToughC5BuiltinRS485Pins", "structm5_1_1unit_1_1rs485_1_1wiring_1_1_tough_c5_builtin_r_s485_pins.html", null ]
 ];
